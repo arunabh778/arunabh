@@ -1,0 +1,850 @@
+/* =========================
+   FRESHFOLD — MINIMAL DESIGN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3efe7;
+    color: #171714;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(243, 239, 231, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(23, 23, 20, 0.08);
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 0.88rem;
+    color: #4d4b45;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #171714;
+}
+
+.nav-button {
+    padding: 11px 20px;
+    border: 1px solid #171714;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+}
+
+.nav-button:hover {
+    background: #171714;
+    color: #f3efe7;
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: calc(100vh - 78px);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+}
+
+.hero-content {
+    padding: 110px 8% 80px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.eyebrow {
+    margin-bottom: 22px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #6e6a61;
+}
+
+.hero h1 {
+    max-width: 700px;
+    font-size: clamp(3.5rem, 6.4vw, 7rem);
+    line-height: 0.93;
+    letter-spacing: -0.065em;
+    font-weight: 700;
+}
+
+.hero-description {
+    max-width: 520px;
+    margin-top: 32px;
+    font-size: 1.05rem;
+    color: #5c5952;
+}
+
+.hero-buttons {
+    margin-top: 38px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.primary-button {
+    padding: 14px 24px;
+    background: #171714;
+    color: #f7f3eb;
+    font-size: 0.88rem;
+    transition: transform 0.2s ease,
+                background 0.2s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    background: #32322e;
+}
+
+.text-button {
+    font-size: 0.88rem;
+    border-bottom: 1px solid #171714;
+    padding-bottom: 3px;
+}
+
+.trust-row {
+    margin-top: 70px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    color: #656158;
+    font-size: 0.78rem;
+}
+
+.trust-row span::before {
+    content: "○";
+    margin-right: 8px;
+    color: #171714;
+}
+
+.hero-visual {
+    min-height: 650px;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ded8cd;
+}
+
+.laundry-card {
+    width: min(420px, 100%);
+    min-height: 500px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: #eae5dc;
+    border: 1px solid rgba(23, 23, 20, 0.12);
+}
+
+.laundry-icon {
+    width: 78px;
+    height: 78px;
+    margin-bottom: auto;
+    border: 1px solid #171714;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+}
+
+.small-label {
+    margin-bottom: 16px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #706c63;
+}
+
+.laundry-card h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.mini-status {
+    margin-top: 35px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(23, 23, 20, 0.2);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: #68645c;
+}
+
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+.section {
+    padding: 120px 8%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 65px;
+}
+
+.section-heading h2,
+.pricing-intro h2,
+.booking-intro h2 {
+    font-size: clamp(2.5rem, 4.5vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+}
+
+.section-heading > p:last-child,
+.pricing-intro > p:last-child,
+.booking-intro > p:last-child {
+    max-width: 520px;
+    margin-top: 22px;
+    color: #666259;
+}
+
+
+/* =========================
+   SERVICES
+========================= */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(23, 23, 20, 0.2);
+    border-bottom: 1px solid rgba(23, 23, 20, 0.2);
+}
+
+.service-card {
+    min-height: 330px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(23, 23, 20, 0.2);
+}
+
+.service-card:last-child {
+    border-right: 0;
+}
+
+.service-number {
+    margin-bottom: 70px;
+    font-size: 0.7rem;
+    color: #77736a;
+}
+
+.service-card h3 {
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+}
+
+.service-card p {
+    color: #666259;
+    font-size: 0.9rem;
+}
+
+.service-price {
+    margin-top: auto;
+    padding-top: 35px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.process-section {
+    background: #171714;
+    color: #f3efe7;
+}
+
+.process-section .eyebrow {
+    color: #a8a49b;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.process-step {
+    min-height: 280px;
+    padding: 30px;
+    border-top: 1px solid #4a4944;
+    border-right: 1px solid #4a4944;
+}
+
+.process-step:last-child {
+    border-right: 0;
+}
+
+.process-step span {
+    display: block;
+    margin-bottom: 70px;
+    color: #9f9b92;
+    font-size: 0.75rem;
+}
+
+.process-step h3 {
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+}
+
+.process-step p {
+    color: #aaa69d;
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   PRICING
+========================= */
+
+.pricing-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 10%;
+    align-items: start;
+}
+
+.price-list {
+    border-top: 1px solid rgba(23, 23, 20, 0.25);
+}
+
+.price-row {
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid rgba(23, 23, 20, 0.25);
+}
+
+.price-row h3 {
+    font-size: 1rem;
+}
+
+.price-row p {
+    margin-top: 5px;
+    color: #77736a;
+    font-size: 0.78rem;
+}
+
+.price-row strong {
+    text-align: right;
+    font-size: 0.88rem;
+}
+
+
+/* =========================
+   BOOKING
+========================= */
+
+.booking-section {
+    padding: 120px 8%;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 10%;
+    background: #ddd7cc;
+}
+
+.booking-form {
+    padding-top: 10px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px 0;
+    border: 0;
+    border-bottom: 1px solid #777268;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: #171714;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-bottom-color: #171714;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 16px 24px;
+    border: 1px solid #171714;
+    background: #171714;
+    color: #f3efe7;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.submit-button:hover {
+    background: transparent;
+    color: #171714;
+}
+
+.form-message {
+    min-height: 25px;
+    margin-top: 18px;
+    font-size: 0.85rem;
+}
+
+
+/* =========================
+   ORDER TRACKING
+========================= */
+
+.track-section {
+    text-align: center;
+}
+
+.track-section .section-heading {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tracking-box {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tracking-search {
+    display: flex;
+    border-bottom: 1px solid #171714;
+}
+
+.tracking-search input {
+    flex: 1;
+    padding: 18px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+}
+
+.tracking-search button {
+    padding: 12px 22px;
+    border: 0;
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tracking-result {
+    min-height: 80px;
+    padding: 30px 0;
+    color: #68645c;
+}
+
+
+/* =========================
+   TESTIMONIAL
+========================= */
+
+.testimonial-section {
+    padding: 130px 10%;
+    text-align: center;
+    background: #e5dfd5;
+}
+
+.testimonial-section blockquote {
+    max-width: 950px;
+    margin: 0 auto;
+    font-size: clamp(2rem, 4vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.customer-name {
+    margin-top: 35px;
+    color: #6e6a61;
+    font-size: 0.8rem;
+}
+
+
+/* =========================
+   FINAL CTA
+========================= */
+
+.final-cta {
+    padding: 100px 8%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    background: #171714;
+    color: #f3efe7;
+}
+
+.final-cta .eyebrow {
+    color: #aaa69d;
+}
+
+.final-cta h2 {
+    font-size: clamp(2.7rem, 5vw, 5.8rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+}
+
+.light-button {
+    flex-shrink: 0;
+    padding: 14px 22px;
+    border: 1px solid #f3efe7;
+    transition: all 0.2s ease;
+}
+
+.light-button:hover {
+    background: #f3efe7;
+    color: #171714;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    padding: 75px 8% 30px;
+    background: #11110f;
+    color: #e7e2d9;
+}
+
+.footer-brand {
+    max-width: 400px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.footer-brand p {
+    color: #8e8b83;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+.footer-links h4 {
+    margin-bottom: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.footer-links a,
+.footer-links p {
+    display: block;
+    margin-bottom: 10px;
+    color: #96928a;
+    font-size: 0.85rem;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    margin-top: 70px;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    border-top: 1px solid #32322e;
+    color: #77746d;
+    font-size: 0.72rem;
+}
+
+
+/* =========================
+   RESPONSIVE — TABLETS
+========================= */
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        min-height: 650px;
+        padding: 100px 8%;
+    }
+
+    .hero-visual {
+        min-height: 550px;
+    }
+
+    .service-grid,
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-card:nth-child(2) {
+        border-right: 0;
+    }
+
+    .process-step:nth-child(2) {
+        border-right: 0;
+    }
+
+    .pricing-layout,
+    .booking-section {
+        grid-template-columns: 1fr;
+        gap: 70px;
+    }
+}
+
+
+/* =========================
+   RESPONSIVE — MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        min-height: 70px;
+        padding: 0 5%;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links.active {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        background: #f3efe7;
+        border-bottom: 1px solid rgba(23, 23, 20, 0.15);
+    }
+
+    .hero-content {
+        min-height: 600px;
+        padding: 80px 6%;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.2rem, 16vw, 5.5rem);
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .trust-row {
+        margin-top: 55px;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .hero-visual {
+        min-height: auto;
+        padding: 30px 6%;
+    }
+
+    .laundry-card {
+        min-height: 430px;
+        padding: 32px;
+    }
+
+    .section,
+    .booking-section {
+        padding: 90px 6%;
+    }
+
+    .service-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card,
+    .service-card:nth-child(2),
+    .process-step,
+    .process-step:nth-child(2) {
+        border-right: 0;
+    }
+
+    .service-card {
+        min-height: 270px;
+        border-bottom: 1px solid rgba(23, 23, 20, 0.2);
+    }
+
+    .service-card:last-child {
+        border-bottom: 0;
+    }
+
+    .process-step {
+        min-height: 230px;
+        border-bottom: 1px solid #4a4944;
+    }
+
+    .process-step:last-child {
+        border-bottom: 0;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .tracking-search {
+        flex-direction: column;
+        border-bottom: 0;
+    }
+
+    .tracking-search input {
+        border-bottom: 1px solid #171714;
+    }
+
+    .tracking-search button {
+        margin-top: 15px;
+        padding: 15px;
+        background: #171714;
+        color: #f3efe7;
+    }
+
+    .testimonial-section {
+        padding: 100px 6%;
+    }
+
+    .final-cta {
+        padding: 80px 6%;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
